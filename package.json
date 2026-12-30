@@ -1,0 +1,15 @@
+{
+  "name": "tabpilot",
+  "version": "1.5.1",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Chrome/Chromium MV3 extension + hardened local MCP bridge for AI agents (Antigravity, Codex, Claude Code, Cursor).",
+  "license": "MIT",
+  "scripts": {
+    "install:agy": "node install.mjs",
+    "doctor": "node install.mjs --doctor",
+    "mcp": "node mcp/server.mjs",
+    "daemon": "node mcp/bridge-daemon.mjs",
+    "test": "node test/smoke.mjs"
+  }
+}

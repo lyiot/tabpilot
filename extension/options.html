@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>TabPilot 设置</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --input-bg: #f8fafc;
+      --text: #111827;
+      --text-secondary: #374151;
+      --text-muted: #6b7280;
+      --border: rgba(15, 23, 42, 0.09);
+      --input-border: rgba(15, 23, 42, 0.16);
+      --btn-bg: #f1f5f9;
+      --btn-hover: #e2e8f0;
+      --primary-bg: rgba(37, 99, 235, 0.1);
+      --primary-hover: rgba(37, 99, 235, 0.16);
+      --primary-border: rgba(37, 99, 235, 0.35);
+      --primary-text: #1d4ed8;
+      --saved: #059669;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1016;
+        --card: #141821;
+        --input-bg: #0d1016;
+        --text: #f3f4f6;
+        --text-secondary: #e5e7eb;
+        --text-muted: #9ca3af;
+        --border: rgba(255, 255, 255, 0.08);
+        --input-border: rgba(255, 255, 255, 0.14);
+        --btn-bg: rgba(255, 255, 255, 0.06);
+        --btn-hover: rgba(255, 255, 255, 0.11);
+        --primary-bg: rgba(59, 130, 246, 0.18);
+        --primary-hover: rgba(59, 130, 246, 0.26);
+        --primary-border: rgba(59, 130, 246, 0.45);
+        --primary-text: #93c5fd;
+        --saved: #34d399;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9ca3af;
+    }
+    .dot.on { background: #22c55e; }
+    .dot.paused { background: #f59e0b; }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .section-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .toggle-row:first-of-type {
+      border-top: 0;
+      padding-top: 2px;
+    }
+    .toggle-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .toggle-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .seg button {
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--primary-bg);
+      border-color: var(--primary-border);
+      color: var(--primary-text);
+    }
+    textarea, input[type="number"] {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .row-inline {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--btn-hover); }
+    .btn-primary {
+      background: var(--primary-bg);
+      border-color: var(--primary-border);
+      color: var(--primary-text);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .saved {
+      font-size: 12px;
+      color: var(--saved);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .saved.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>TabPilot 设置</h1>
+      <div class="pill"><span id="dot" class="dot"></span><span id="connText">检查中...</span></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">操控作用域</div>
+      <div class="section-desc">决定 AI 是否可以读取和操作你在 Chrome 中自行打开的已登录标签页。</div>
+      <div class="seg">
+        <button id="scopeAllBtn">全部标签页</button>
+        <button id="scopeAgyBtn">仅 Pilot 分组</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">视觉与标签页行为</div>
+      <label class="toggle-row">
+        <div>
+          <div class="toggle-label">显示整屏极光氛围光与顶部协同微条</div>
+          <div class="toggle-sub">AI 正在操作页面时，在视口边缘显示柔和向内流光提示与快捷急停/指点</div>
+        </div>
+        <input type="checkbox" id="hudToggle" />
+      </label>
+      <label class="toggle-row">
+        <div>
+          <div class="toggle-label">后台操作时自动收起 Pilot 标签分组</div>
+          <div class="toggle-sub">AI 后台新建标签页时默认折叠分组，多对话自动分色命名保持标签栏整洁</div>
+        </div>
+        <input type="checkbox" id="collapseToggle" />
+      </label>
+    </div>
+
+    <div class="section">
+      <div class="section-title">敏感域名保护</div>
+      <div class="section-desc">每行填写一个域名（含其子域名），列入后将完全禁止 AI 打开、读取或操控。</div>
+      <textarea id="blockedInput" placeholder="例如：&#10;bank.example.com&#10;1password.com"></textarea>
+      <div class="row-inline">
+        <button id="saveDomainsBtn" class="btn btn-primary">保存域名规则</button>
+        <span id="domainsSaved" class="saved">已保存</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">高级连接</div>
+      <div class="section-desc">默认通过本机回环端口 127.0.0.1:19222 与本地 MCP 守护进程通信（支持 Antigravity / Codex / Claude Code / Cursor）。</div>
+      <div class="row-inline" style="margin-top:0;">
+        <input id="portInput" type="number" min="1024" max="65535" style="max-width:140px;" />
+        <button id="savePortBtn" class="btn btn-primary">保存端口</button>
+        <button id="reconnectBtn" class="btn">重新连接</button>
+        <span id="portSaved" class="saved">已更新</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "tabpilot",
+  "displayName": "TabPilot",
+  "version": "1.5.1",
+  "description": "Zero-dependency Chrome/Chromium MV3 extension bridge for AI agents: per-conversation color-coded Tab Groups, compact iframe snapshots with diff mode, real CDP input/upload/downloads, full network body diagnostics, and human-AI collaborative aurora HUD.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "检查我的外置 Chrome 连接状态，并列出当前打开的标签页",
+    "读取我在 Chrome 页面上刚刚指点或选中的内容，按我的要求接着操作",
+    "监听当前 Chrome 标签页的控制台和接口报错，定位失败请求的响应体"
+  ]
+}

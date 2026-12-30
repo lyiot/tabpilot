@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>TabPilot</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg: #ffffff;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --surface: #f4f6f9;
+      --surface-hover: #e9edf3;
+      --border: rgba(15, 23, 42, 0.08);
+      --primary-bg: rgba(37, 99, 235, 0.1);
+      --primary-bg-hover: rgba(37, 99, 235, 0.16);
+      --primary-border: rgba(37, 99, 235, 0.28);
+      --primary-text: #1d4ed8;
+      --pause-bg: rgba(245, 158, 11, 0.14);
+      --pause-bg-hover: rgba(245, 158, 11, 0.22);
+      --pause-border: rgba(217, 119, 6, 0.34);
+      --pause-text: #b45309;
+      --icon-hover: rgba(15, 23, 42, 0.06);
+      --link: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111318;
+        --text: #e5e7eb;
+        --text-secondary: #d1d5db;
+        --text-muted: #9ca3af;
+        --surface: rgba(255, 255, 255, 0.05);
+        --surface-hover: rgba(255, 255, 255, 0.1);
+        --border: rgba(255, 255, 255, 0.08);
+        --primary-bg: rgba(59, 130, 246, 0.16);
+        --primary-bg-hover: rgba(59, 130, 246, 0.24);
+        --primary-border: rgba(59, 130, 246, 0.35);
+        --primary-text: #93c5fd;
+        --pause-bg: rgba(245, 158, 11, 0.16);
+        --pause-bg-hover: rgba(245, 158, 11, 0.24);
+        --pause-border: rgba(245, 158, 11, 0.38);
+        --pause-text: #fcd34d;
+        --icon-hover: rgba(255, 255, 255, 0.08);
+        --link: #60a5fa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      width: 268px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: -0.01em;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9ca3af;
+      flex-shrink: 0;
+    }
+    .dot.on {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.45);
+    }
+    .dot.paused {
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+    }
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: var(--icon-hover);
+      color: var(--text);
+    }
+    .status-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .status-main {
+      color: var(--text-secondary);
+    }
+    .link-btn {
+      border: 0;
+      background: transparent;
+      color: var(--link);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .link-btn:hover { text-decoration: underline; }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary-bg);
+      border-color: var(--primary-border);
+      color: var(--primary-text);
+    }
+    .btn-primary:hover {
+      background: var(--primary-bg-hover);
+    }
+    .btn-pause-active {
+      background: var(--pause-bg);
+      border-color: var(--pause-border);
+      color: var(--pause-text);
+    }
+    .btn-pause-active:hover {
+      background: var(--pause-bg-hover);
+    }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+    }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .muted-action {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .muted-action:hover { color: var(--text); }
+    .muted-action:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <span id="dot" class="dot"></span>
+      <span>TabPilot</span>
+    </div>
+    <button id="settingsBtn" class="icon-btn" title="设置" aria-label="设置">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="status-line">
+    <span id="statusSummary" class="status-main">检查连接中...</span>
+    <button id="retryBtn" class="link-btn" style="display:none;">重连</button>
+  </div>
+
+  <div class="actions">
+    <button id="pauseBtn" class="btn btn-ghost">暂停 AI 操控</button>
+    <button id="pickBtn" class="btn btn-primary">指点元素给 AI</button>
+  </div>
+
+  <div class="footer">
+    <button id="closeTabsBtn" class="muted-action" disabled>关闭 Pilot 标签页 (0)</button>
+    <span id="verText">v1.3.0</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
