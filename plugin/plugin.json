@@ -1,12 +1,17 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "tabpilot",
   "displayName": "TabPilot",
   "version": "1.5.1",
-  "description": "Zero-dependency Chrome/Chromium MV3 extension bridge for AI agents: per-conversation color-coded Tab Groups, compact iframe snapshots with diff mode, real CDP input/upload/downloads, full network body diagnostics, and human-AI collaborative aurora HUD.",
+  "description": "Zero-dependency Chrome/Chromium MV3 extension + hardened local MCP bridge giving AI agents direct, low-latency, human-collaborative control over your real logged-in Chrome browser.",
+  "author": {
+    "name": "lyiot",
+    "url": "https://github.com/lyiot"
+  },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "检查我的外置 Chrome 连接状态，并列出当前打开的标签页",
-    "读取我在 Chrome 页面上刚刚指点或选中的内容，按我的要求接着操作",
-    "监听当前 Chrome 标签页的控制台和接口报错，定位失败请求的响应体"
+    "并行打开几个网页并汇总内容到独立的彩色标签分组",
+    "读取我在 Chrome 页面上刚刚「指点」或选中的内容，按我的要求接着操作",
+    "帮我填完当前页面的表单或在线表格，并保留草稿等我确认"
   ]
 }
